@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Multi-Page Website</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5H3J649FK3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-5H3J649FK3');
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        /* We use 'cursor: pointer' so these look and act like real links */
+        .nav-links a, .btn {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #1abc9c;
+        }
+
+        /* --- THE MAGIC TRICK --- */
+        /* By default, we hide all pages */
+        .page {
+            display: none; 
+            min-height: 100vh;
+            padding-top: 80px; /* Prevents header from covering content */
+            text-align: center;
+        }
+
+        /* This special class makes a page visible */
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Page Specific Styling */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97') no-repeat center center/cover;
+            color: white;
+        }
+
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .btn {
+            background: #1abc9c;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #16a085;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h1>MyBrand</h1>
+            <ul class="nav-links">
+                <li><a class="nav-route" data-target="home">Home</a></li>
+                <li><a class="nav-route" data-target="about">About</a></li>
+                <li><a class="nav-route" data-target="services">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="page active hero">
+        <h2>Welcome to Your New Website</h2>
+        <p>This is the main home page.</p>
+        <button class="btn nav-route" data-target="about">Go to About Page →</button>
+    </section>
+
+    <section id="about" class="page content-section">
+        <h2>About This Project</h2>
+        <p>You just successfully navigated to the second page without reloading the browser window!</p>
+        <button class="btn nav-route" data-target="services">See Our Services →</button>
+    </section>
+
+    <section id="services" class="page content-section">
+        <h2>Our Professional Services</h2>
+        <p>We offer elite web development, layout design, and smooth user navigation setups.</p>
+        <button class="btn nav-route" data-target="home">Back to Home</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 MyBrand. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript: Page Router
+        const navigationLinks = document.querySelectorAll('.nav-route');
+        const pages = document.querySelectorAll('.page');
+
+        navigationLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // 1. Get the ID of the page we want to see (e.g. "about")
+                const targetPageId = link.getAttribute('data-target');
+
+                // 2. Loop through all pages and hide them
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // 3. Find the target page and add the 'active' class to reveal it
+                document.getElementById(targetPageId).classList.add('active');
+
+                const page = document.getElementById(targetPageId);
+                gtag('event', 'navigation_click', {
+                    link_text: link.textContent.trim(),
+                    target_page: targetPageId,
+                    interaction_type: link.tagName.toLowerCase()
+                });
+                gtag('event', 'page_view', {
+                    page_title: page.querySelector('h2').textContent.trim(),
+                    page_location: window.location.origin + window.location.pathname + '#' + targetPageId,
+                    page_path: window.location.pathname + '#' + targetPageId
+                });
+            });
+        });
+
+        document.addEventListener('click', event => {
+            const element = event.target instanceof Element
+                ? event.target.closest('button, a')
+                : null;
+            if (!element || element.classList.contains('nav-route')) return;
+
+            gtag('event', element.tagName.toLowerCase() === 'button' ? 'button_click' : 'navigation_click', {
+                link_text: element.textContent.trim()
+            });
+        });
+
+        document.addEventListener('submit', event => {
+            const form = event.target;
+            if (!(form instanceof HTMLFormElement)) return;
+
+            gtag('event', 'form_submit', {
+                form_id: form.id || undefined,
+                form_name: form.getAttribute('name') || undefined
+            });
+        }, true);
+    </script>
+
+</body>
+</html>

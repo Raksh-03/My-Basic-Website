@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Thaan</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5H3J649FK3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-5H3J649FK3');
+    </script>
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ----------------------------------------------------
+           1. RESET & GLOBAL STYLES
+           ---------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ----------------------------------------------------
+           2. MAIN CONTAINER & LAYOUT
+           ---------------------------------------------------- */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            
+            /* Smooth page load fade-in animation */
+            animation: fadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ----------------------------------------------------
+           3. CENTER IMAGE STYLING & FIT ADJUSTMENTS
+           ---------------------------------------------------- */
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            border-radius: 24px;
+            overflow: hidden;
+            
+            /* Soft shadow for depth */
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6),
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+                        
+            background-color: transparent;
+            margin-bottom: 32px;
+        }
+
+        .center-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            
+            /* Smooth zoom transition on hover */
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .image-wrapper:hover .center-image {
+            transform: scale(1.03);
+        }
+
+        /* ----------------------------------------------------
+           4. TYPOGRAPHY STYLING ("Namma Thaan")
+           ---------------------------------------------------- */
+        .title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 
+                         0 2px 4px rgba(0, 0, 0, 0.2);
+                         
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* ----------------------------------------------------
+           5. RESPONSIVE DESIGN FOR MOBILE & DESKTOP
+           ---------------------------------------------------- */
+        @media (max-width: 640px) {
+            .container {
+                padding: 16px;
+            }
+
+            .image-wrapper {
+                border-radius: 18px;
+                margin-bottom: 24px;
+            }
+
+            .title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <div class="image-wrapper">
+            <img 
+                id="mainImage" 
+                src="Raksh.png" 
+                alt="Namma Thaan Showcase"
+                class="center-image"
+                referrerpolicy="no-referrer"
+            />
+        </div>
+
+        <h1 class="title">Namma Thaan</h1>
+    </main>
+
+    <script>
+        document.addEventListener('click', event => {
+            const element = event.target instanceof Element
+                ? event.target.closest('button, a')
+                : null;
+            if (!element) return;
+
+            gtag('event', element.tagName.toLowerCase() === 'button' ? 'button_click' : 'navigation_click', {
+                link_text: element.textContent.trim()
+            });
+        });
+
+        document.addEventListener('submit', event => {
+            const form = event.target;
+            if (!(form instanceof HTMLFormElement)) return;
+
+            gtag('event', 'form_submit', {
+                form_id: form.id || undefined,
+                form_name: form.getAttribute('name') || undefined
+            });
+        }, true);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Namma Thaan page loaded successfully.');
+        });
+    </script>
+</body>
+</html>
